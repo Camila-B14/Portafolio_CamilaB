@@ -42,22 +42,37 @@ Lee la orden de compra y la factura del proveedor en PDF, detecta contenedores, 
 
 ![Carga de una orden de compra: 20 contenedores y 22 referencias detectadas, con vencimientos de pago calculados](public/media/importaciones/carga-factura.webp)
 
-> Datos del proveedor, códigos y costos difuminados por confidencialidad. · [Código del tablero](https://github.com/Camila-B14/Dashboard_logistica_distribucion_PYS)
+> Logos, datos del proveedor, modelos, códigos y costos difuminados por confidencialidad. · [Código del tablero](https://github.com/Camila-B14/Dashboard_logistica_distribucion_PYS)
 
-### 03 · Sistema para fábrica de ductos
+### 03 · Sistema de mantenimiento — avisos, SLA y planeación nacional
+`Sistema a la medida` · PHP · MySQL · JavaScript · API REST · Leaflet · IMAP
+
+Sistema para el área de mantenimientos preventivos y correctivos de una empresa de servicios con cobertura nacional. Lee los avisos que llegan por correo, crea la solicitud con su plazo según la prioridad (7, 14 o 21 días), controla cotizaciones, programa las visitas por cuadrilla en un calendario y un mapa de sedes, y mide el cumplimiento del SLA. Tiene 5 roles, aprobación de cambios con auditoría y una vista propia para cada cliente.
+
+**Correo del cliente → solicitud con SLA → cotización → programación → ejecución → informe y cierre**
+
+| Programación por cuadrilla | Mapa de zonas y sedes |
+|---|---|
+| ![Calendario de visitas de mantenimiento con cuadrillas asignadas](public/media/mantenimiento/programacion.webp) | ![Mapa de Colombia con las sedes de los clientes por región](public/media/mantenimiento/mapa-zonas.webp) |
+
+- 81 zonas, 130 sedes activas de 23 clientes y 55 personas en cuadrillas.
+
+> Logos, clientes y nombres del personal difuminados por confidencialidad.
+
+### 04 · Sistema para fábrica de ductos
 `Sistema a la medida` · Caso en preparación.
 
-### 04 · MVP para finanzas
+### 05 · MVP para finanzas
 `En desarrollo` · Producto propio para el público de finanzas.
 
-### 05 · Automatizaciones con n8n
+### 06 · Automatizaciones con n8n
 `Documentando` · Flujos que conectan herramientas y eliminan tareas repetitivas.
 
 ---
 
 ## Servicios
 
-- **Sistemas a medida** para bodega, despacho, importaciones o planta.
+- **Sistemas a medida** para bodega, despacho, importaciones, mantenimiento o planta.
 - **Agentes de IA con voz y RAG** que responden con el conocimiento de la empresa.
 - **CRM:** creación a la medida, implementación y gestión.
 - **Visión artificial aplicada** a verificación de productos.
@@ -66,7 +81,7 @@ Lee la orden de compra y la factura del proveedor en PDF, detecta contenedores, 
 
 ## Herramientas
 
-- **Desarrollo web:** React, Vite, FastAPI, PHP, SQLAlchemy, PostgreSQL
+- **Desarrollo web:** React, Vite, FastAPI, PHP, SQLAlchemy, PostgreSQL, MySQL
 - **Visión artificial:** PyTorch, YOLO-World, DINOv2, RapidOCR
 - **Datos:** Python, pandas, Plotly, Streamlit, Excel
 - **Inteligencia artificial:** agentes de voz, RAG, LLM, embeddings

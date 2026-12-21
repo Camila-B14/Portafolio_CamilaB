@@ -104,15 +104,59 @@ export const projects = [
     shots: [
       { label: 'Carga de orden de compra y factura', src: media('importaciones/carga-factura.webp'), alt: 'El sistema detecta 20 contenedores y 22 referencias de una orden de compra y calcula los vencimientos de pago' },
       { label: 'Referencias por contenedor', src: media('importaciones/referencias.webp'), alt: 'Revisión de las referencias detectadas en cada contenedor, con datos confidenciales difuminados' },
-      { label: 'Tablero de control', src: '' },
+      { label: 'Tablero: modelos en fabricación', src: media('importaciones/tablero-produccion.webp'), alt: 'Tablero de control con las referencias en fabricación, sus cantidades y la fecha estimada de despacho' },
     ],
     video: null,
     links: [{ label: 'Código del tablero', href: 'https://github.com/Camila-B14/Dashboard_logistica_distribucion_PYS' }],
-    note: 'Datos del proveedor, códigos y costos difuminados por confidencialidad.',
+    note: 'Logos, datos del proveedor, modelos, códigos y costos difuminados por confidencialidad.',
+  },
+  {
+    id: 'mantenimiento',
+    index: '03',
+    name: 'Sistema de mantenimiento',
+    categories: ['web', 'datos', 'auto'],
+    status: { tone: 'live', label: 'Sistema a la medida · 2026' },
+    tagline: 'Cada aviso de mantenimiento, del correo del cliente al informe final, con su plazo, su cuadrilla y su indicador.',
+    summary:
+      'Sistema web para el área de mantenimientos preventivos y correctivos de una empresa de servicios con cobertura nacional. Convierte los correos de los clientes en solicitudes con plazo según la prioridad, controla las cotizaciones, programa las visitas por cuadrilla en un calendario y un mapa de sedes, y mide el cumplimiento del SLA.',
+    flow: ['Correo del cliente', 'Solicitud con SLA', 'Cotización', 'Programación', 'Ejecución', 'Informe y cierre'],
+    metrics: [
+      { value: 81, label: 'zonas del país en el mapa de planeación' },
+      { value: 130, label: 'sedes activas de 23 clientes' },
+      { value: 55, label: 'personas organizadas en cuadrillas' },
+      { value: 5, label: 'roles, de administración a cliente' },
+    ],
+    caseStudy: {
+      problem:
+        'Los avisos de mantenimiento llegaban por correo y se seguían en hojas de Excel. No había una forma rápida de saber en qué iba cada solicitud, quién la tenía, si se iba a cumplir el plazo acordado con el cliente o qué cuadrilla estaba libre para una visita.',
+      solution: [
+        'Lectura automática del buzón de avisos: identifica la empresa por el dominio del remitente, crea la solicitud y estima la prioridad por las palabras del correo.',
+        'Plazo (SLA) calculado según la prioridad, 7, 14 o 21 días, con días adicionales justificados y estados a tiempo, en riesgo y vencido.',
+        'Cotizaciones con aprobación del cliente: la visita queda bloqueada hasta que se aprueba.',
+        'Planeación: clientes con contrato y sus sedes en un mapa, personal, cuadrillas y un calendario de visitas periódicas que se reprograman arrastrándolas.',
+        'Registro de llegada y salida de los técnicos, envío del informe y cierre comparado contra la fecha límite.',
+        'Cinco roles con permisos propios, aprobación de cambios sensibles con auditoría, notificaciones internas y un tablero de indicadores; cada cliente ve solo los datos de su empresa.',
+      ],
+      role:
+        'Diseño y desarrollo completo: modelo de datos de los dos módulos, lector de correo, reglas de SLA, API de planeación, interfaz, roles, auditoría y documentación de instalación.',
+    },
+    stack: ['PHP', 'MySQL', 'JavaScript', 'API REST', 'Leaflet', 'IMAP'],
+    shots: [
+      { label: 'Programación de visitas por cuadrilla', src: media('mantenimiento/programacion.webp'), alt: 'Calendario mensual de visitas de mantenimiento con cuadrillas asignadas y su ocupación' },
+      { label: 'Mapa de zonas y sedes', src: media('mantenimiento/mapa-zonas.webp'), alt: 'Mapa de Colombia con las sedes de los clientes agrupadas por región' },
+      { label: 'Indicadores de SLA', src: media('mantenimiento/dashboard.webp'), alt: 'Tablero de cumplimiento del SLA por prioridad y estado de las solicitudes' },
+    ],
+    gallery: [
+      { label: 'Solicitudes registradas', src: media('mantenimiento/solicitudes.webp'), alt: 'Listado de avisos con prioridad, cotización, fecha límite y cumplimiento' },
+      { label: 'Registro de un nuevo aviso', src: media('mantenimiento/nuevo-aviso.webp'), alt: 'Formulario para registrar un aviso; el sistema calcula la fecha límite según la prioridad' },
+    ],
+    video: null,
+    links: [],
+    note: 'Logos, clientes y nombres del personal difuminados por confidencialidad.',
   },
   {
     id: 'ductos',
-    index: '03',
+    index: '04',
     name: 'Sistema para fábrica de ductos',
     categories: ['web'],
     status: { tone: 'live', label: 'Sistema a la medida' },
@@ -123,7 +167,7 @@ export const projects = [
   },
   {
     id: 'finanzas',
-    index: '04',
+    index: '05',
     name: 'MVP para finanzas',
     categories: ['web', 'datos'],
     status: { tone: 'wait', label: 'MVP en desarrollo' },
@@ -134,7 +178,7 @@ export const projects = [
   },
   {
     id: 'n8n',
-    index: '05',
+    index: '06',
     name: 'Automatizaciones con n8n',
     categories: ['auto'],
     status: { tone: 'wait', label: 'Documentando' },
@@ -150,7 +194,7 @@ export const projects = [
 export const services = [
   {
     title: 'Sistemas a medida para la operación',
-    text: 'Aplicaciones web para bodega, despacho, importaciones o planta, pensadas para quien las usa todo el día.',
+    text: 'Aplicaciones web para bodega, despacho, importaciones, mantenimiento o planta, pensadas para quien las usa todo el día.',
     tag: 'React · FastAPI · PHP · PostgreSQL',
   },
   {
@@ -188,7 +232,7 @@ export const process = [
 ]
 
 export const stack = [
-  { group: 'Desarrollo web', items: ['React', 'Vite', 'FastAPI', 'PHP', 'SQLAlchemy', 'PostgreSQL'] },
+  { group: 'Desarrollo web', items: ['React', 'Vite', 'FastAPI', 'PHP', 'SQLAlchemy', 'PostgreSQL', 'MySQL'] },
   { group: 'Visión artificial', items: ['PyTorch', 'YOLO-World', 'DINOv2', 'RapidOCR'] },
   { group: 'Datos', items: ['Python', 'pandas', 'Plotly', 'Streamlit', 'Excel'] },
   { group: 'Inteligencia artificial', items: ['Agentes de voz', 'RAG', 'LLM', 'Embeddings'] },
