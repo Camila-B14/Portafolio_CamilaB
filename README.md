@@ -59,8 +59,22 @@ Sistema para el área de mantenimientos preventivos y correctivos de una empresa
 
 > Logos, clientes y nombres del personal difuminados por confidencialidad.
 
-### 04 · Sistema para fábrica de ductos
-`Sistema a la medida` · Caso en preparación.
+### 04 · Sistema de fabricación de ductos — del plano DWG a la pieza despachada
+`En uso en planta` · Python · Flask · MySQL · ezdxf · LibreDWG · openpyxl · Chart.js · Apps Script · AWS
+
+Sistema para una planta de ductos HVAC. Lee los planos DWG o el despiece en Excel, calcula las piezas y la lámina de cada orden, sigue cada pieza por las etapas de su proceso (galvanizada o cold rolled) con control de calidad, mide la productividad desde tablets en cada área, controla láminas, rollos, desbobinador y repuestos, y cierra con remisión y confirmación de entrega.
+
+**Plano DWG o Excel → despiece y lámina → producción por etapa → control de calidad → despacho y entrega**
+
+| Centro de control | Inventario y desbobinador |
+|---|---|
+| ![Centro de control de la planta de ductos](public/media/ductos/centro-control.webp) | ![Inventario de láminas y rollos con el desbobinador](public/media/ductos/inventario.webp) |
+
+- 2.405 piezas en curso seguidas una por una y 977 despachadas en el mes.
+- 14,2 m²/h de productividad de planta medida desde las tablets.
+- 190 piezas y 707 ubicaciones leídas automáticamente de un solo plano.
+
+> Logos, nombres del personal, cliente y vehículos difuminados por confidencialidad.
 
 ### 05 · MVP para finanzas
 `En desarrollo` · Producto propio para el público de finanzas.
@@ -81,12 +95,12 @@ Sistema para el área de mantenimientos preventivos y correctivos de una empresa
 
 ## Herramientas
 
-- **Desarrollo web:** React, Vite, FastAPI, PHP, SQLAlchemy, PostgreSQL, MySQL
+- **Desarrollo web:** React, Vite, Flask, FastAPI, PHP, SQLAlchemy, PostgreSQL, MySQL
 - **Visión artificial:** PyTorch, YOLO-World, DINOv2, RapidOCR
 - **Datos:** Python, pandas, Plotly, Streamlit, Excel
 - **Inteligencia artificial:** agentes de voz, RAG, LLM, embeddings
 - **CRM:** creación a la medida, implementación, gestión y soporte
-- **Nube y automatización:** Azure, Microsoft Graph, OneDrive, n8n
+- **Nube y automatización:** Azure, AWS, Microsoft Graph, OneDrive, Apps Script, n8n
 
 ## Contacto
 

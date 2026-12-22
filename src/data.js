@@ -157,13 +157,50 @@ export const projects = [
   {
     id: 'ductos',
     index: '04',
-    name: 'Sistema para fábrica de ductos',
-    categories: ['web'],
-    status: { tone: 'live', label: 'Sistema a la medida' },
-    tagline: 'Un sistema hecho a la medida de la operación de una fábrica de ductos.',
-    summary: 'Muy pronto: el proceso que resuelve, capturas del sistema y sus resultados.',
-    pending: true,
-    stack: ['Manufactura', 'Sistema web'],
+    name: 'Sistema de fabricación de ductos',
+    categories: ['web', 'datos', 'auto'],
+    status: { tone: 'live', label: 'En uso en planta · 2026' },
+    tagline: 'Del plano de ingeniería a la pieza despachada: toda la planta de ductos HVAC en un solo sistema.',
+    summary:
+      'Sistema web para una planta de fabricación de ductos HVAC. Recibe los planos DWG o el despiece en Excel, saca las piezas y la lámina que necesita cada orden, sigue cada pieza por las etapas de su proceso, mide la productividad desde tablets en cada área, controla el inventario de láminas, rollos y repuestos, y cierra con la remisión y la confirmación de entrega.',
+    flow: ['Plano DWG o Excel', 'Despiece y lámina', 'Producción por etapa', 'Control de calidad', 'Despacho y entrega'],
+    metrics: [
+      { text: '2.405', label: 'piezas de las órdenes en curso, seguidas una por una' },
+      { value: 977, label: 'piezas despachadas en el mes' },
+      { text: '14,2 m²/h', label: 'productividad de planta medida desde las tablets' },
+      { value: 190, label: 'piezas leídas automáticamente de un solo plano DWG' },
+    ],
+    caseStudy: {
+      problem:
+        'La planta recibía planos de ingeniería con cientos de piezas por orden y llevaba el avance, la lámina y las horas del personal en papel y hojas de cálculo. No se sabía con certeza en qué etapa iba cada pieza, si la lámina en bodega alcanzaba para las órdenes en curso ni cuánto producía cada área.',
+      solution: [
+        'Lectura de planos DWG y despieces en Excel: detecta las piezas, sus medidas, el material y su ubicación en el plano, con control de revisiones del plano.',
+        'Producción pieza por pieza con el proceso propio de cada lámina: galvanizada y cold rolled, desde corte hasta pintura o aislamiento, y control de calidad que puede devolver piezas a un área anterior con su motivo.',
+        'Tablets en cada área: el personal inicia su sesión, trabaja solo o en grupo, marca lo terminado y registra pausas y paradas; de ahí salen los m² por hora, por área, por orden y por colaborador.',
+        'Inventario de láminas y rollos por calibre en m² y kg, con el desbobinador y sus cuatro puestos, el balance de lámina según planos frente a la real utilizada y una alerta si la lámina podría no alcanzar.',
+        'Repuestos de máquinas con foto y alertas de reposición, y solicitudes de compra.',
+        'Despachos con remisión, vehículo y conductor, firma y confirmación de entrega; al entregar todas las piezas la orden se finaliza sola.',
+        'Centro de control y reportes de planta, exportación a Excel, permisos por rol y despliegue en la nube.',
+      ],
+      role:
+        'Diseño y desarrollo completo: levantamiento de los procesos de planta, lectura de planos DWG, modelo de datos, reglas de producción por tipo de lámina, integración con las tablets, inventario, reportes, despliegue en AWS y documentación.',
+    },
+    stack: ['Python', 'Flask', 'MySQL', 'ezdxf', 'LibreDWG', 'openpyxl', 'Chart.js', 'Apps Script', 'AWS'],
+    shots: [
+      { label: 'Centro de control de la planta', src: media('ductos/centro-control.webp'), alt: 'Centro de control: órdenes en curso, piezas listas, despachos, inventario y balance de lámina' },
+      { label: 'Inventario y desbobinador', src: media('ductos/inventario.webp'), alt: 'Inventario de láminas y rollos por calibre con los cuatro puestos del desbobinador' },
+      { label: 'Plano DWG y despiece', src: media('ductos/plano-dwg.webp'), alt: 'Orden con su plano DWG: 190 piezas y 707 ubicaciones detectadas automáticamente' },
+    ],
+    gallery: [
+      { label: 'Productividad desde las tablets', src: media('ductos/productividad.webp'), alt: 'Productividad en m² por hora de toda la planta y por área' },
+      { label: 'Reportes de la planta', src: media('ductos/graficas.webp'), alt: 'Gráficas de productividad, m² por área, órdenes por estado y piezas por tipo de lámina' },
+      { label: 'Producción por etapa', src: media('ductos/produccion-etapa.webp'), alt: 'Piezas por etapa de producción con la opción de moverlas a la siguiente' },
+      { label: 'Piezas de una orden', src: media('ductos/piezas.webp'), alt: 'Listado de las piezas de una orden con medidas, m², material y etapa' },
+      { label: 'Remisiones y entregas', src: media('ductos/remisiones.webp'), alt: 'Remisiones de despacho en camino con confirmación de entrega' },
+    ],
+    video: null,
+    links: [],
+    note: 'Logos, nombres del personal, cliente y vehículos difuminados por confidencialidad.',
   },
   {
     id: 'finanzas',
@@ -232,10 +269,10 @@ export const process = [
 ]
 
 export const stack = [
-  { group: 'Desarrollo web', items: ['React', 'Vite', 'FastAPI', 'PHP', 'SQLAlchemy', 'PostgreSQL', 'MySQL'] },
+  { group: 'Desarrollo web', items: ['React', 'Vite', 'Flask', 'FastAPI', 'PHP', 'SQLAlchemy', 'PostgreSQL', 'MySQL'] },
   { group: 'Visión artificial', items: ['PyTorch', 'YOLO-World', 'DINOv2', 'RapidOCR'] },
   { group: 'Datos', items: ['Python', 'pandas', 'Plotly', 'Streamlit', 'Excel'] },
   { group: 'Inteligencia artificial', items: ['Agentes de voz', 'RAG', 'LLM', 'Embeddings'] },
   { group: 'CRM', items: ['CRM a la medida', 'Implementación', 'Gestión y soporte'] },
-  { group: 'Nube y automatización', items: ['Azure', 'Microsoft Graph', 'Caddy', 'n8n'] },
+  { group: 'Nube y automatización', items: ['Azure', 'AWS', 'Microsoft Graph', 'Apps Script', 'n8n'] },
 ]
