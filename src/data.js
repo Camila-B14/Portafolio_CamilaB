@@ -13,8 +13,12 @@ const media = (path) => `${import.meta.env.BASE_URL}media/${path}`
 export const profile = {
   name: 'Camila Beleño',
   fullName: 'Ing. Camila Andrea Beleño Cabrales',
-  location: 'Colombia',
+  title: 'Ingeniera de Inteligencia Artificial',
+  location: 'Bucaramanga, Colombia',
   email: 'cabcabrales1403@gmail.com',
+  whatsapp: 'https://wa.me/573128907865',
+  phone: '+57 312 890 7865',
+  linkedin: 'https://www.linkedin.com/in/camila-andreabele%C3%B1o-cabrales',
   github: 'https://github.com/Camila-B14',
   githubLabel: 'github.com/Camila-B14',
 }
@@ -202,6 +206,50 @@ export const projects = [
     links: [],
     note: 'Logos, nombres del personal, cliente y vehículos difuminados por confidencialidad.',
   },
+  {
+    id: 'espectro',
+    index: '05',
+    name: 'Monitoreo del espectro radioeléctrico',
+    categories: ['datos'],
+    status: { tone: 'live', label: 'UIS · Agencia Nacional del Espectro · 2025' },
+    tagline: 'Millones de mediciones de un analizador de espectro convertidas en alertas casi en tiempo real.',
+    summary:
+      'Dashboard casi en tiempo real para el monitoreo del espectro radioeléctrico, desarrollado en la UIS para un proyecto con la Agencia Nacional del Espectro. Procesa millones de datos crudos de un analizador de espectro, detecta los picos altos y el comportamiento anómalo en cada punto, y muestra el lugar exacto de la medición. Hacía parte de un sistema más grande de monitoreo.',
+    flow: ['Analizador de espectro', 'Pipeline en Python', 'Métricas y anomalías', 'Dashboard y mapa'],
+    visual: 'spectrum',
+    metrics: [
+      { text: 'Millones', label: 'de datos crudos de RF procesados' },
+      { text: 'En vivo', label: 'detección de picos casi en tiempo real por punto de medición' },
+    ],
+    caseStudy: {
+      problem:
+        'Los analizadores de espectro generan volúmenes enormes de datos crudos. Encontrar a tiempo los picos de potencia, las interferencias y su ubicación exigía revisar mediciones a mano, sin una vista clara de qué pasaba en cada punto.',
+      solution: [
+        'Procesamiento de grandes volúmenes de datos crudos del espectro radioeléctrico, garantizando su integridad y trazabilidad.',
+        'Análisis exploratorio, estadística y machine learning para detectar patrones, interferencias y anomalías en las señales RF.',
+        'Pipelines automatizados en Python para calcular las métricas espectrales y exportar los resultados de forma estructurada.',
+        'Dashboard casi en tiempo real con los picos altos y el comportamiento por punto, ubicando en el mapa el lugar exacto de cada medición.',
+        'Criterios normativos colombianos e internacionales integrados en la analítica, con documentación técnica completa.',
+      ],
+      role: 'Ingeniera de datos y machine learning: procesamiento de datos, analítica de señales RF, pipelines y dashboard de monitoreo.',
+    },
+    stack: ['Python', 'Machine Learning', 'EDA', 'Estadística', 'DSP', 'Dashboards'],
+    shots: [],
+    video: null,
+    links: [],
+    note: 'La animación ilustra el tipo de monitoreo; las capturas del sistema están en preparación.',
+  },
+  {
+    id: 'finanzas',
+    index: '06',
+    name: 'MVP para finanzas',
+    categories: ['web', 'datos'],
+    status: { tone: 'wait', label: 'MVP en desarrollo' },
+    tagline: 'Un producto propio pensado para el público de finanzas.',
+    summary: 'En construcción. Aquí se podrá seguir su avance y ver las primeras pantallas.',
+    pending: true,
+    stack: ['Producto propio', 'Finanzas'],
+  },
 ]
 
 export const services = [
@@ -244,11 +292,62 @@ export const process = [
   { step: 'Desplegar y acompañar', text: 'Pongo el sistema en producción, capacito por rol y dejo manuales y respaldos.' },
 ]
 
+export const experience = [
+  {
+    period: 'May 2026 – actual',
+    role: 'Analista de Planeación Estratégica · IA y Transformación Digital',
+    org: 'Proyectos y Servicios S.A.S. · Sistemas HVAC industriales',
+    points: [
+      'Iniciativas de IA y automatización para procesos administrativos y operativos.',
+      'Sistema integral para la fábrica de ductos: planos, extracción automática de piezas y trazabilidad en planta.',
+      'Sistemas a la medida para distintas áreas, incluida contabilidad, y dashboards de indicadores para la gerencia.',
+      'Seguimiento automático de órdenes de trabajo y control presupuestal con análisis de viabilidad.',
+    ],
+  },
+  {
+    period: 'Oct 2025 – abr 2026',
+    role: 'Implementación de tecnología de videovigilancia',
+    org: 'Intermegamundo Partners S.A.S. · Curumaní, Cesar',
+    points: ['Cámaras y grabadores DVR/NVR, plataforma de captura y almacenamiento, y su mantenimiento.'],
+  },
+  {
+    period: 'Sep – dic 2025',
+    role: 'Ingeniera de Datos y Machine Learning',
+    org: 'UIS · Agencia Nacional del Espectro',
+    points: ['Analítica de grandes volúmenes de datos del espectro radioeléctrico, detección de anomalías en señales RF y pipelines en Python.'],
+  },
+  {
+    period: 'Jul – dic 2025',
+    role: 'Ingeniera de IA y Automatizaciones',
+    org: 'Black Swan S.A.S.',
+    points: [
+      'Agentes de IA y pipelines RAG con LangChain y LLMs; chatbots conectados a bases SQL y APIs REST.',
+      'Flujos automatizados de punta a punta con n8n, Make y Zapier.',
+    ],
+  },
+  {
+    period: 'Sep 2024 – feb 2025',
+    role: 'Practicante · Desarrollo de IA generativa',
+    org: 'TES America Andina S.A.S. · Proyecto de grado',
+    points: ['Sistema RAG para consultar la normativa del espectro radioeléctrico: 70 % menos tiempo en búsquedas técnicas.'],
+  },
+]
+
+export const education = [
+  { period: '2020 – 2025', title: 'Ingeniería Electrónica', org: 'Universidad Industrial de Santander (UIS)' },
+  { period: '2023', title: 'Intercambio académico · robótica', org: 'Universidade Federal de Uberlândia · Brasil' },
+  { period: '2018 – 2019', title: 'Técnico en Sistemas', org: 'SENA' },
+]
+
+export const languages = ['Español · nativo', 'Portugués · avanzado', 'Inglés · técnico']
+
 export const stack = [
-  { group: 'Desarrollo web', items: ['React', 'Vite', 'Flask', 'FastAPI', 'PHP', 'SQLAlchemy', 'PostgreSQL', 'MySQL'] },
+  { group: 'IA generativa', items: ['LLM', 'Agentes de IA', 'RAG', 'LangChain', 'Prompt engineering', 'Agentes de voz'] },
+  { group: 'Machine learning y señales', items: ['Modelos supervisados', 'Detección de anomalías', 'NLP', 'DSP', 'Análisis espectral RF'] },
   { group: 'Visión artificial', items: ['PyTorch', 'YOLO-World', 'DINOv2', 'RapidOCR'] },
-  { group: 'Datos', items: ['Python', 'pandas', 'Plotly', 'Streamlit', 'Excel'] },
-  { group: 'Inteligencia artificial', items: ['LLM', 'Agentes de IA', 'Agentes de voz', 'RAG', 'Machine Learning', 'Embeddings', 'Procesamiento de señales'] },
-  { group: 'CRM', items: ['CRM a la medida', 'Implementación', 'Gestión y soporte'] },
-  { group: 'Nube y automatización', items: ['Azure', 'AWS', 'Microsoft Graph', 'Apps Script', 'n8n'] },
+  { group: 'Datos', items: ['Python', 'pandas', 'ETL/ELT', 'Power BI', 'Streamlit', 'Dash', 'Plotly'] },
+  { group: 'Desarrollo', items: ['React', 'Node.js', 'FastAPI', 'Flask', 'PHP', 'APIs REST', 'SQL'] },
+  { group: 'Bases de datos', items: ['PostgreSQL', 'MySQL', 'Supabase', 'Pinecone', 'ChromaDB'] },
+  { group: 'Automatización y CRM', items: ['n8n', 'Make', 'Zapier', 'RPA', 'CRM a la medida'] },
+  { group: 'Nube y hardware', items: ['Azure', 'AWS', 'Arduino', 'ESP32', 'MATLAB/Simulink'] },
 ]

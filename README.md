@@ -76,6 +76,14 @@ Sistema para una planta de ductos HVAC. Lee los planos DWG o el despiece en Exce
 
 > Logos, nombres del personal, cliente y vehículos difuminados por confidencialidad.
 
+### 05 · Monitoreo del espectro radioeléctrico
+`UIS · Agencia Nacional del Espectro · 2025` · Python · Machine Learning · EDA · DSP
+
+Dashboard casi en tiempo real que procesa millones de datos crudos de un analizador de espectro, detecta picos altos, interferencias y anomalías en señales RF, y muestra el punto exacto de cada medición. Hacía parte de un sistema de monitoreo más grande.
+
+### 06 · MVP para finanzas
+`En desarrollo` · Producto propio para el público de finanzas.
+
 ### Además · Integraciones y automatizaciones con n8n
 Muchos flujos que conectan CRMs, formularios, correo, hojas de cálculo y otras herramientas por API, para que la información se mueva sola entre sistemas.
 
@@ -84,6 +92,16 @@ Muchos flujos que conectan CRMs, formularios, correo, hojas de cálculo y otras 
 ## Sobre mí
 
 Ingeniera electrónica de la Universidad Industrial de Santander (UIS), especializada en inteligencia artificial, ciencia de datos y desarrollo de software. Diseño soluciones de punta a punta con LLMs, agentes de IA, pipelines RAG, machine learning y procesamiento de grandes volúmenes de datos y señales. Desarrollo sistemas a la medida, automatizaciones y dashboards que optimizan procesos operativos y administrativos en entornos industriales, integrando hardware, datos e IA en soluciones aplicadas al negocio.
+
+## Experiencia
+
+- **May 2026 – actual · Analista de Planeación Estratégica, IA y Transformación Digital** — Proyectos y Servicios S.A.S.
+- **Oct 2025 – abr 2026 · Implementación de videovigilancia** — Intermegamundo Partners S.A.S.
+- **Sep – dic 2025 · Ingeniera de Datos y Machine Learning** — UIS · Agencia Nacional del Espectro
+- **Jul – dic 2025 · Ingeniera de IA y Automatizaciones** — Black Swan S.A.S.
+- **Sep 2024 – feb 2025 · Practicante de IA generativa** — TES America Andina S.A.S. (sistema RAG: 70 % menos tiempo de búsqueda técnica)
+
+**Formación:** Ingeniería Electrónica, UIS (2020 – 2025) · Intercambio en robótica, Universidade Federal de Uberlândia (2023) · Técnico en Sistemas, SENA.
 
 ## Servicios
 
@@ -105,7 +123,9 @@ Ingeniera electrónica de la Universidad Industrial de Santander (UIS), especial
 
 ## Contacto
 
-cabcabrales1403@gmail.com
+- Correo: cabcabrales1403@gmail.com
+- WhatsApp: +57 312 890 7865
+- LinkedIn: [Camila Andrea Beleño Cabrales](https://www.linkedin.com/in/camila-andreabele%C3%B1o-cabrales)
 
 ---
 

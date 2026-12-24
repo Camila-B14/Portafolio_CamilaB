@@ -12,7 +12,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { filters, process, profile, projects, services, stack } from './data.js'
+import { education, experience, filters, languages, process, profile, projects, services, stack } from './data.js'
 
 const NeuralScene = lazy(() => import('./NeuralScene.jsx'))
 
@@ -150,6 +150,7 @@ const sections = [
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'servicios', label: 'Servicios' },
   { id: 'proceso', label: 'Cómo trabajo' },
+  { id: 'experiencia', label: 'Experiencia' },
   { id: 'sobre-mi', label: 'Sobre mí' },
 ]
 const sectionIds = ['inicio', ...sections.map((s) => s.id), 'contacto']
@@ -674,6 +675,108 @@ function ComingSoon() {
   )
 }
 
+/* Ilustración de un analizador de espectro: ruido, portadoras y picos que cruzan el umbral. */
+function SpectrumViz() {
+  const ref = useRef(null)
+  const lineRef = useRef(null)
+  const fillRef = useRef(null)
+  const peakRef = useRef(null)
+  const inView = useInView(ref, { margin: '-40px' })
+  const reduce = useReducedMotion()
+  const [alert, setAlert] = useState(null)
+  const W = 600, top = 18, bottom = 232
+  const yOf = (v) => bottom - (bottom - top) * v
+  const TH = 0.8
+
+  useEffect(() => {
+    const N = 200
+    const carriers = [[0.16, 0.5], [0.37, 0.68], [0.58, 0.42], [0.79, 0.6]]
+    let t = 0, raf, spike = null, last = -9
+    const draw = () => {
+      t += 1 / 60
+      if (!spike && Math.random() < 0.014) spike = { x: 0.05 + Math.random() * 0.9, life: 1 }
+      let maxV = 0, maxX = 0
+      const pts = []
+      for (let i = 0; i < N; i++) {
+        const x = i / (N - 1)
+        let v = 0.1 + Math.random() * 0.07
+        for (const [c, a] of carriers) v += a * (0.86 + 0.14 * Math.sin(t * 1.6 + c * 12)) * Math.exp(-((x - c) ** 2) / 0.00022)
+        if (spike) v += 0.9 * spike.life * Math.exp(-((x - spike.x) ** 2) / 0.00007)
+        v = Math.min(v, 0.97)
+        if (v > maxV) { maxV = v; maxX = x }
+        pts.push(`${(x * W).toFixed(1)} ${yOf(v).toFixed(1)}`)
+      }
+      if (spike) { spike.life -= 0.011; if (spike.life <= 0) spike = null }
+      const d = 'M' + pts.join(' L')
+      lineRef.current?.setAttribute('d', d)
+      fillRef.current?.setAttribute('d', `${d} L${W} ${bottom} L0 ${bottom} Z`)
+      if (peakRef.current) {
+        peakRef.current.setAttribute('transform', `translate(${(maxX * W).toFixed(1)} ${yOf(maxV).toFixed(1)})`)
+        peakRef.current.style.opacity = maxV > TH ? 1 : 0
+      }
+      if (maxV > TH && t - last > 1.2) {
+        last = t
+        setAlert({ id: Math.round(t * 100), f: (0.4 + maxX * 5.6).toFixed(2), p: 1 + Math.floor(maxX * 7.99) })
+      }
+    }
+    draw()
+    if (reduce || !inView) return
+    const loop = () => { draw(); raf = requestAnimationFrame(loop) }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, reduce])
+
+  return (
+    <div className="spectrum" ref={ref}>
+      <div className="spectrum-head">
+        <span className="spectrum-live"><span className="dot" aria-hidden="true" /> Monitoreo en vivo</span>
+        <span className="mono">Ilustración</span>
+      </div>
+      <svg className="spectrum-svg" viewBox={`0 0 ${W} 250`} role="img" aria-label="Ilustración de un espectro con picos que superan el umbral">
+        <defs>
+          <linearGradient id="spec-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#b8a1d9" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#b8a1d9" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[0.2, 0.4, 0.6].map((g) => <line key={g} x1="0" x2={W} y1={yOf(g)} y2={yOf(g)} className="spec-grid" />)}
+        <line x1="0" x2={W} y1={yOf(TH)} y2={yOf(TH)} className="spec-threshold" />
+        <text x={W - 6} y={yOf(TH) - 6} textAnchor="end" className="spec-label">Umbral</text>
+        <path ref={fillRef} fill="url(#spec-grad)" />
+        <path ref={lineRef} className="spec-line" />
+        <g ref={peakRef} style={{ opacity: 0 }}>
+          <circle r="12" className="spec-ring" />
+          <circle r="5" className="spec-peak" />
+        </g>
+        <text x="4" y="246" className="spec-label">Frecuencia →</text>
+      </svg>
+      <div className="spectrum-foot">
+        <div className="spectrum-points" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span key={i} className={alert && alert.p === i + 1 ? 'is-hot' : ''}>P{i + 1}</span>
+          ))}
+        </div>
+        <div className="spectrum-alert-slot" aria-live="polite">
+          <AnimatePresence mode="popLayout">
+            {alert && (
+              <motion.span
+                key={alert.id}
+                className="spectrum-alert"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3, ease }}
+              >
+                Pico sobre el umbral · {alert.f} GHz · punto P{alert.p}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function ProjectCard({ p }) {
   const [open, setOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -751,8 +854,9 @@ function ProjectCard({ p }) {
           </div>
           {p.note && <p className="note mono">{p.note}</p>}
         </div>
-        <div className="shots">
-          {p.shots.map((sh, i) => (
+        <div className={p.visual ? 'project-visual' : 'shots'}>
+          {p.visual === 'spectrum' && <SpectrumViz />}
+          {(p.shots || []).map((sh, i) => (
             <Shot key={sh.label} shot={sh} big={i === 0} onOpen={() => openShot(sh)} />
           ))}
         </div>
@@ -932,6 +1036,58 @@ function Process() {
   )
 }
 
+function Experience() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] })
+  const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
+  return (
+    <section id="experiencia" className="section">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <div>
+            <p className="eyebrow">Experiencia</p>
+            <h2 className="section-title">Donde he construido</h2>
+          </div>
+        </Reveal>
+        <div className="exp-grid">
+          <div className="timeline-wrap" ref={ref}>
+          <div className="timeline-rail" aria-hidden="true"><motion.div className="timeline-fill" style={{ scaleY: line }} /></div>
+          <ol className="timeline">
+            {experience.map((e, i) => (
+              <Reveal as="li" key={e.role + e.period} delay={0.04 * i} className="timeline-item">
+                <span className="timeline-dot" aria-hidden="true" />
+                <span className="mono">{e.period}</span>
+                <h3>{e.role}</h3>
+                <p className="timeline-org">{e.org}</p>
+                <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+              </Reveal>
+            ))}
+          </ol>
+          </div>
+          <aside className="exp-side">
+            <Reveal>
+              <h3 className="mono">Formación</h3>
+              <ul className="edu">
+                {education.map((ed) => (
+                  <li key={ed.title}>
+                    <span className="mono">{ed.period}</span>
+                    <b>{ed.title}</b>
+                    <span>{ed.org}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h3 className="mono">Idiomas</h3>
+              <ul className="chips">{languages.map((l) => <li key={l}>{l}</li>)}</ul>
+            </Reveal>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function About() {
   return (
     <section id="sobre-mi" className="section section-alt">
@@ -949,7 +1105,7 @@ function About() {
             </div>
             <figcaption>
               <b>Ing. Camila Andrea Beleño Cabrales</b>
-              <span className="mono">Ingeniera electrónica · UIS</span>
+              <span className="mono">{profile.title} · Ing. Electrónica UIS</span>
             </figcaption>
           </figure>
         </Reveal>
@@ -1031,6 +1187,12 @@ function Contact() {
               </motion.span>
             </AnimatePresence>
           </motion.button>
+          <motion.a href={profile.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-dark" whileHover={{ y: -2 }}>
+            WhatsApp {profile.phone}
+          </motion.a>
+          <motion.a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost-dark" whileHover={{ y: -2 }}>
+            LinkedIn ↗
+          </motion.a>
           <motion.a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost-dark" whileHover={{ y: -2 }}>
             GitHub ↗
           </motion.a>
@@ -1055,6 +1217,7 @@ export default function App() {
         <Projects />
         <Services />
         <Process />
+        <Experience />
         <About />
       </main>
       <Contact />
