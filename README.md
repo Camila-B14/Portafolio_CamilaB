@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Software a la medida para la operación:</b> sistemas web, agentes de IA con voz y RAG, CRMs, visión artificial, datos y automatización.<br>
+  Convierto procesos operativos y administrativos que consumen tiempo en <b>sistemas a la medida</b>, con visión artificial, agentes de IA, CRMs y automatizaciones, para que los equipos dediquen sus horas a lo que de verdad aporta valor.<br>
   Ing. Camila Andrea Beleño Cabrales · Colombia
 </p>
 

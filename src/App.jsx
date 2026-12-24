@@ -387,9 +387,9 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.7, ease }}
           >
-            Soy {profile.fullName}. Convierto procesos operativos manuales en sistemas a la medida para
-            logística, manufactura, mantenimiento e importaciones, y los potencio con visión artificial, agentes
-            de IA, CRMs y automatizaciones.
+            Soy {profile.fullName}. Convierto procesos operativos y administrativos que consumen tiempo en
+            sistemas a la medida, con visión artificial, agentes de IA, CRMs y automatizaciones, para que los
+            equipos dediquen sus horas a lo que de verdad aporta valor.
           </motion.p>
           <motion.div
             className="cta-row"
