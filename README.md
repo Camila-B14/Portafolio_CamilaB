@@ -7,7 +7,7 @@
 
 <p align="center">
   Convierto procesos operativos y administrativos que consumen tiempo en <b>sistemas a la medida</b>, con visión artificial, agentes de IA, CRMs y automatizaciones, para que los equipos dediquen sus horas a lo que de verdad aporta valor.<br>
-  Ing. Camila Andrea Beleño Cabrales · Colombia
+  Ing. Camila Andrea Beleño Cabrales · Ingeniera electrónica (UIS) · Colombia
 </p>
 
 <p align="center">
@@ -81,6 +81,10 @@ Muchos flujos que conectan CRMs, formularios, correo, hojas de cálculo y otras 
 
 ---
 
+## Sobre mí
+
+Ingeniera electrónica de la Universidad Industrial de Santander (UIS), especializada en inteligencia artificial, ciencia de datos y desarrollo de software. Diseño soluciones de punta a punta con LLMs, agentes de IA, pipelines RAG, machine learning y procesamiento de grandes volúmenes de datos y señales. Desarrollo sistemas a la medida, automatizaciones y dashboards que optimizan procesos operativos y administrativos en entornos industriales, integrando hardware, datos e IA en soluciones aplicadas al negocio.
+
 ## Servicios
 
 - **Sistemas a medida** para bodega, despacho, importaciones, mantenimiento o planta.
@@ -95,7 +99,7 @@ Muchos flujos que conectan CRMs, formularios, correo, hojas de cálculo y otras 
 - **Desarrollo web:** React, Vite, Flask, FastAPI, PHP, SQLAlchemy, PostgreSQL, MySQL
 - **Visión artificial:** PyTorch, YOLO-World, DINOv2, RapidOCR
 - **Datos:** Python, pandas, Plotly, Streamlit, Excel
-- **Inteligencia artificial:** agentes de voz, RAG, LLM, embeddings
+- **Inteligencia artificial:** LLM, agentes de IA y de voz, RAG, machine learning, embeddings, procesamiento de señales
 - **CRM:** creación a la medida, implementación, gestión y soporte
 - **Nube y automatización:** Azure, AWS, Microsoft Graph, OneDrive, Apps Script, n8n
 

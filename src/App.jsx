@@ -937,24 +937,43 @@ function About() {
     <section id="sobre-mi" className="section section-alt">
       <div className="wrap about">
         <Reveal className="about-photo">
-          <div className="photo-slot">
-            <img src={asset('cb-monograma.svg')} alt="" width="120" height="120" className="mono-logo mono-logo-color" />
-            <img src={asset('cb-monograma-blanco.svg')} alt="" width="120" height="120" className="mono-logo mono-logo-white" />
-            <span className="mono">Foto pendiente</span>
-          </div>
+          <figure className="portrait">
+            <div className="portrait-frame">
+              <motion.span
+                className="portrait-ring"
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+              />
+              <img src={`${import.meta.env.BASE_URL}media/camila.webp`} alt="Camila Andrea Beleño Cabrales" width="627" height="627" />
+            </div>
+            <figcaption>
+              <b>Ing. Camila Andrea Beleño Cabrales</b>
+              <span className="mono">Ingeniera electrónica · UIS</span>
+            </figcaption>
+          </figure>
         </Reveal>
         <div>
           <Reveal>
             <p className="eyebrow">Sobre mí</p>
-            <h2 className="section-title">Ingeniera entre la operación y el código.</h2>
+            <h2 className="section-title">Ingeniera electrónica entre la operación, los datos y la IA.</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="about-text">
-              Entiendo el problema de raíz. Conozco el proceso manual, muchas veces porque lo he hecho yo misma, y
-              desde ahí construyo la solución que la operación necesita en el momento justo: del levantamiento del
-              proceso al sistema funcionando, con pruebas sobre datos reales, capacitación y manuales para cada rol.
+              Soy ingeniera electrónica de la Universidad Industrial de Santander (UIS), especializada en
+              inteligencia artificial, ciencia de datos y desarrollo de software. Diseño soluciones de punta a punta
+              con LLMs, agentes de IA, pipelines RAG, machine learning y procesamiento de grandes volúmenes de datos
+              y señales.
             </p>
-            <p className="todo">Pendiente: carrera, universidad, años de experiencia y foto.</p>
+            <p className="about-text">
+              Desarrollo sistemas a la medida, automatizaciones y dashboards que optimizan procesos operativos y
+              administrativos en entornos industriales. Mi base en electrónica y procesamiento de señales me permite
+              integrar hardware, datos e IA en soluciones aplicadas al negocio.
+            </p>
+            <p className="about-quote">
+              Entiendo el problema de raíz: conozco el proceso manual, muchas veces porque lo he hecho yo misma, y
+              desde ahí construyo la solución que la operación necesita.
+            </p>
           </Reveal>
           <Reveal delay={0.15} className="stack">
             {stack.map((g) => (

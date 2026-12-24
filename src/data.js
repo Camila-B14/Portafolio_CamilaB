@@ -248,7 +248,7 @@ export const stack = [
   { group: 'Desarrollo web', items: ['React', 'Vite', 'Flask', 'FastAPI', 'PHP', 'SQLAlchemy', 'PostgreSQL', 'MySQL'] },
   { group: 'Visión artificial', items: ['PyTorch', 'YOLO-World', 'DINOv2', 'RapidOCR'] },
   { group: 'Datos', items: ['Python', 'pandas', 'Plotly', 'Streamlit', 'Excel'] },
-  { group: 'Inteligencia artificial', items: ['Agentes de voz', 'RAG', 'LLM', 'Embeddings'] },
+  { group: 'Inteligencia artificial', items: ['LLM', 'Agentes de IA', 'Agentes de voz', 'RAG', 'Machine Learning', 'Embeddings', 'Procesamiento de señales'] },
   { group: 'CRM', items: ['CRM a la medida', 'Implementación', 'Gestión y soporte'] },
   { group: 'Nube y automatización', items: ['Azure', 'AWS', 'Microsoft Graph', 'Apps Script', 'n8n'] },
 ]

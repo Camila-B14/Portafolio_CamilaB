@@ -399,3 +399,15 @@ p { margin: 0; }
 .also .flow-line { width: 22px; }
 .also .flow-node { padding: 9px 11px; font-size: 12px; }
 @media (max-width: 860px) { .also .flow { justify-content: flex-start; } }
+
+/* retrato */
+.portrait { position: relative; margin: 0; display: grid; justify-items: center; gap: 22px; }
+.portrait-frame { position: relative; width: min(340px, 100%); }
+.portrait-frame img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 24px 50px -24px rgba(46, 26, 71, 0.55); }
+.portrait-ring { position: absolute; z-index: 0; inset: -14px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); }
+.portrait-ring::after { content: ''; position: absolute; top: 12%; right: 4%; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent); }
+.portrait figcaption { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.portrait figcaption b { font-family: var(--display); font-size: 20px; color: var(--ink); font-weight: 600; }
+.about-text + .about-text { margin-top: 0; }
+.about-quote { margin-top: 8px; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); font-family: var(--display); font-style: italic; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.45; color: var(--ink); max-width: 34em; }
+@media (max-width: 860px) { .about-photo { max-width: 340px; } }
