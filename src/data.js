@@ -202,30 +202,6 @@ export const projects = [
     links: [],
     note: 'Logos, nombres del personal, cliente y vehículos difuminados por confidencialidad.',
   },
-  {
-    id: 'finanzas',
-    index: '05',
-    name: 'MVP para finanzas',
-    categories: ['web', 'datos'],
-    status: { tone: 'wait', label: 'MVP en desarrollo' },
-    tagline: 'Un producto propio pensado para el público de finanzas.',
-    summary: 'En construcción. Aquí se podrá seguir su avance y ver las primeras pantallas.',
-    pending: true,
-    stack: ['Producto propio', 'Finanzas'],
-  },
-  {
-    id: 'n8n',
-    index: '06',
-    name: 'Automatizaciones con n8n',
-    categories: ['auto'],
-    status: { tone: 'wait', label: 'Documentando' },
-    tagline: 'Flujos que conectan herramientas y le quitan tareas repetitivas a los equipos.',
-    summary:
-      'Cada flujo tendrá aquí qué automatiza, cuánto tiempo ahorra y una captura del lienzo de n8n.',
-    pending: true,
-    sketch: 'flow',
-    stack: ['n8n', 'APIs', 'Webhooks'],
-  },
 ]
 
 export const services = [

@@ -76,11 +76,8 @@ Sistema para una planta de ductos HVAC. Lee los planos DWG o el despiece en Exce
 
 > Logos, nombres del personal, cliente y vehículos difuminados por confidencialidad.
 
-### 05 · MVP para finanzas
-`En desarrollo` · Producto propio para el público de finanzas.
-
-### 06 · Automatizaciones con n8n
-`Documentando` · Flujos que conectan herramientas y eliminan tareas repetitivas.
+### Además · Integraciones y automatizaciones con n8n
+Muchos flujos que conectan CRMs, formularios, correo, hojas de cálculo y otras herramientas por API, para que la información se mueva sola entre sistemas.
 
 ---
 

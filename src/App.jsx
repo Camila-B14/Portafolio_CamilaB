@@ -387,9 +387,9 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.7, ease }}
           >
-            Soy {profile.fullName}. Diseño y desarrollo sistemas a la medida para la operación: despacho
-            verificado con visión artificial, gestión de importaciones, CRMs, agentes de IA con voz y RAG, y
-            automatizaciones que le quitan trabajo manual a los equipos.
+            Soy {profile.fullName}. Convierto procesos operativos manuales en sistemas a la medida para
+            logística, manufactura, mantenimiento e importaciones, y los potencio con visión artificial, agentes
+            de IA, CRMs y automatizaciones.
           </motion.p>
           <motion.div
             className="cta-row"
@@ -838,6 +838,17 @@ function Projects() {
             {list.map((p) => <ProjectCard key={p.id} p={p} />)}
           </AnimatePresence>
         </motion.div>
+        <Reveal className="also">
+          <div className="also-copy">
+            <p className="eyebrow">Además</p>
+            <h3>Integraciones y automatizaciones con n8n</h3>
+            <p className="muted">
+              He construido muchos flujos que conectan CRMs, formularios, correo, hojas de cálculo y otras
+              herramientas por API, para que la información se mueva sola entre los sistemas de cada equipo.
+            </p>
+          </div>
+          <FlowSketch />
+        </Reveal>
       </div>
     </section>
   )
@@ -939,9 +950,9 @@ function About() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="about-text">
-              Entro a la bodega, entiendo cómo se mueve el producto y construyo la herramienta que hace falta. Me
-              encargo de todo el camino: el levantamiento del proceso, el desarrollo, las pruebas con datos reales,
-              el despliegue en la nube y los manuales para cada rol.
+              Entiendo el problema de raíz. Conozco el proceso manual, muchas veces porque lo he hecho yo misma, y
+              desde ahí construyo la solución que la operación necesita en el momento justo: del levantamiento del
+              proceso al sistema funcionando, con pruebas sobre datos reales, capacitación y manuales para cada rol.
             </p>
             <p className="todo">Pendiente: carrera, universidad, años de experiencia y foto.</p>
           </Reveal>

@@ -388,3 +388,14 @@ p { margin: 0; }
 @media (max-width: 860px) {
   .project-grid, .case-inner, .pending-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* franja de integraciones */
+.also { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; margin-top: 28px; padding: clamp(22px, 3.4vw, 36px); border-radius: 18px; border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.also h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; margin-bottom: 10px; }
+.also .eyebrow { margin-bottom: 10px; }
+.also > * { min-width: 0; }
+@media (max-width: 860px) { .also { grid-template-columns: minmax(0, 1fr); } }
+.also .flow { justify-content: flex-end; }
+.also .flow-line { width: 22px; }
+.also .flow-node { padding: 9px 11px; font-size: 12px; }
+@media (max-width: 860px) { .also .flow { justify-content: flex-start; } }
